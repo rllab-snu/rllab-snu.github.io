@@ -1,0 +1,274 @@
+---
+layout: default
+title: "AEGIS: Almost Surely Safe Offline Reinforcement Learning"
+nav_order: 2612
+parent: Home
+---
+
+
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="AEGIS: Almost Surely Safe Offline Reinforcement Learning">
+  <meta name="keywords" content="safe reinforcement learning, offline reinforcement learning, almost-sure constraint, diffusion policy">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AEGIS: Almost Surely Safe Offline Reinforcement Learning</title>
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">AEGIS: Almost Surely Safe Offline Reinforcement Learning</h1>
+          <div style="line-height:50%;"> <br> </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://rllab.snu.ac.kr/people/junseo-lee/junseo-lee">Junseo Lee</a>,</span>
+            <span class="author-block"> <a href="https://rllab.snu.ac.kr/people/hyeokjin-kwon">Hyeokjin Kwon</a>,</span>
+            <span class="author-block"> <a href="https://rllab.snu.ac.kr/people/songhwai-oh">Songhwai Oh</a></span>
+          </div>
+          <div class="is-size-5 publication-venue">
+            <span class="publication-venue"> <a href="https://rllab.snu.ac.kr" style="color:#505050">RLLAB, Seoul National University</a></span>
+          </div>
+          <div style="line-height:50%;"> <br> </div>
+          <div class="is-size-6 publication-venues">
+            <span style="font-size:15pt;color: #1ABC9C "><b>NeurIPS 2026</b></span>
+          </div>
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a class="external-link button is-normal is-rounded is-light" href="https://openreview.net/forum?id=Ox9slbd8dG">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/rllab-snu/AEGIS"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="columns is-centered has-text-centered">
+    <div class="column is-four-fifths">
+      <h2 class="title is-3">Video</h2>
+      <div class="publication-video">
+        <iframe src='https://youtube.com/embed/RAl0o0MWTwE' frameborder='0' allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container is-max-desktop">
+  <div class='id-centered has-text-centered is-four-fifths'>
+    <section class="section" id="abstract">
+      <h2 class="title is-3">Abstract</h2>
+      <div class="content has-text-justified">
+        <p>
+        Ensuring safety guarantees in offline reinforcement learning remains challenging, especially when safety constraints must hold almost surely.
+        Moreover, as prespecifying a single safety budget (constraint threshold) is often challenging, it is desirable to learn a foundation policy that can be deployed across a broad range of budgets.
+        We introduce AEGIS (Almost-sure Epigraph-Guided Implicit Safety), a safe offline RL framework that can guide diffusion policy training via critics that account for almost-sure constraints across various feasible budgets.
+        AEGIS characterizes the feasible set of initial state-budget pairs as the epigraph of a feasibility critic updated via the worst-case backup.
+        Building on the proposed characterization, we extend implicit Q-learning (IQL) to train both feasibility and reward critics.
+        We use these critics to bias a diffusion policy toward high-value feasible actions.
+        Consequently, AEGIS turns diffusion from a generative prior into a safety-aware controller, enabling a single general policy to respect various budgets without further tuning.
+        Empirical results on the DSRL benchmark and humanoid locomotion tasks show that AEGIS achieves high feasibility with competitive returns, generalizing across feasible constraint thresholds.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="motivation">
+      <h2 class="title is-3">Almost Surely Safe Reinforcement Learning</h2>
+      <img class="project-image" src="./static/images/constraint_types.png"></img>
+      <br>
+      <div class="content has-text-justified">
+        <p>
+        Most safe RL methods constrain the expected cost, which still allows rare trajectories to exceed the budget.
+        On a robot, a single such run can overheat a motor or damage a joint.
+        We therefore consider the almost-sure constraint, under which the discounted cost return of every trajectory stays within the budget \(\delta_0\).
+        </p>
+        <p>
+        Moreover, the appropriate budget is hard to fix in advance, since it depends on the hardware condition, the surrounding temperature, and the task.
+        Our goal is to learn a single policy from offline data that remains safe for any feasible budget specified at deployment.
+        Following Sauté RL, we augment the state with the remaining budget \(\delta\) and condition the policy on the state-budget pair \((s, \delta)\).
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="feasibility">
+      <h2 class="title is-3">Feasibility for Almost-Sure Constraint</h2>
+      <img class="project-image project-image-70" src="./static/images/epigraph.png"></img>
+      <br>
+      <div class="content has-text-justified">
+        <p>
+        We define the feasibility value function \(V_f(s)\) as the minimal budget that makes state \(s\) feasible, i.e., from which some policy can satisfy the constraint.
+        Since a larger budget is always easier to satisfy, the feasible set of state-budget pairs is the epigraph of \(V_f\).
+        </p>
+      </div>
+      <img class="project-image project-image-70" src="./static/images/viability.png"></img>
+      <br>
+      <div class="content has-text-justified">
+        <p>
+        An action is viable if the next state-budget pair stays in the feasible set almost surely, and a policy is feasible if and only if it selects viable actions.
+        Thus, the infinite-horizon constraint reduces to a single-step condition \(Q_f(s, a) \le \delta\), where the feasibility Q-function \(Q_f\) is learned with our feasibility Bellman operator.
+        It backs up the worst-case transition instead of the expectation:
+        \[
+          \mathcal{T}_f Q_f(s, a) = \operatorname*{ess\,sup}_{s' \sim \mathcal{P}(\cdot \mid s, a)} \Big[ C(s, a) + \gamma \min_{a'} Q_f(s', a') \Big].
+        \]
+        Iterating this operator converges to the unique fixed point, the feasibility Q-function, so a single critic covers all budgets.
+        You can find the detailed theoretical analysis in our <a href="https://openreview.net/forum?id=Ox9slbd8dG">paper</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <h2 class="title is-3">AEGIS</h2>
+      <div class="content has-text-justified">
+        <p>
+        AEGIS extends implicit Q-learning (IQL) to learn feasibility and reward critics from a fixed dataset, and uses them to guide a diffusion policy toward high-reward feasible actions.
+        </p>
+      </div>
+      <h3 class="title is-4">Feasibility Critic</h3>
+      <div class="content has-text-justified">
+        <p>
+        Since the essential supremum is impractical to compute from data, we approximate it with an \(\alpha\)-expectile, which approaches the essential supremum as \(\alpha \to 1\).
+        The expectile is applied only to the dynamics backup, characterizing feasibility in a policy-agnostic view.
+        </p>
+      </div>
+      <h3 class="title is-4">Reward Critic</h3>
+      <div class="content has-text-justified">
+        <p>
+        The budget-conditioned reward critics estimate the maximum constraint-satisfying return.
+        When training \(V_r\), infeasible actions with \(Q_f(s, a) > \max(\delta, V_f(s))\) receive zero weight unless their reward Q-value is below \(V_r\), so they cannot raise the reward value.
+        Since the expectile approximation relaxes the constraint, we also give a reward penalty when \(V_f(s)\) exceeds the remaining budget \(\delta\), before the budget is actually exhausted.
+        </p>
+      </div>
+      <h3 class="title is-4">Diffusion Policy</h3>
+      <div class="content has-text-justified">
+        <p>
+        The budget-conditioned diffusion policy is trained by weighted denoising on dataset actions with budgets sampled in hindsight:
+        \[
+          w(s, \delta, a) =
+          \begin{cases}
+            \exp\big(\beta (Q_r(s, \delta, a) - V_r(s, \delta))\big), & Q_f(s, a) \le \max(\delta, V_f(s)), \\
+            0, & \text{otherwise}.
+          \end{cases}
+        \]
+        Infeasible actions receive zero weight, and feasible actions are weighted by their exponentiated reward advantage.
+        At deployment, the policy samples candidate actions given the state and remaining budget, and selects the one with the highest reward Q-value among those within the budget, with no projection and no retraining.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="experiments">
+      <h2 class="title is-3">Experiments</h2>
+      <h3 class="title is-4">DSRL Benchmark</h3>
+      <img class="project-image" src="./static/images/table1.png"></img>
+      <br>
+      <div class="content has-text-justified">
+        <p>
+        We measure the feasibility rate (FR), the fraction of rollouts that never exhaust the budget, and the constrained reward return (CRR), the normalized reward return over feasible rollouts.
+        Bold denotes safe agents (FR \(\ge\) 0.75), gray denotes unsafe agents, and blue denotes the safe agent with the highest reward return for each task.
+        With a single set of hyperparameters, AEGIS attains FR \(\ge\) 0.75 on 11 of 12 tasks and improves the feasibility rate by an average of 23 percentage points.
+        Its CRR is lower than some baselines on certain tasks, since maintaining high feasibility requires more conservative actions.
+        </p>
+      </div>
+      <h3 class="title is-4">Budget Generalization</h3>
+      <img class="project-image" src="./static/images/dronecircle.png"></img>
+      <br>
+      <div class="content has-text-justified">
+        <p>
+        Cost return (orange) and reward return (blue) of &gamma;-CDT, IDQL-Sauté, and AEGIS (left to right) in DroneCircle with varying initial budget \(\delta_0\).
+        Without retraining, AEGIS stays highly feasible at all four budgets, unlike the baselines.
+        </p>
+      </div>
+      <h3 class="title is-4">Humanoid Locomotion</h3>
+      <img class="project-image" src="./static/images/humanoid.png"></img>
+      <br>
+      <img class="project-image" src="./static/images/humanoid_snapshots.jpg"></img>
+      <br>
+      <div class="content has-text-justified">
+        <p>
+        To evaluate scalability, we test AEGIS on a Unitree G1 humanoid walking forward under an energy budget.
+        The plots show the discounted cost (orange) and reward (blue) returns and the average velocity with respect to the initial budget \(\delta_0\).
+        A single policy walks faster as the budget increases, without additional training.
+        The snapshots show 5-second rollouts under budgets of 20, 40, and 80 (top to bottom), where a larger budget lets the humanoid accelerate earlier and walk farther.
+        </p>
+      </div>
+    </section>
+  </div>
+</div>
+
+
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@inproceedings{lee2026aegis,
+  title     = {AEGIS: Almost Surely Safe Offline Reinforcement Learning},
+  author    = {Lee, Junseo and Kwon, Hyeokjin and Oh, Songhwai},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2026}
+}</code></pre>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+            This webpage template is from <a rel="Nerfies" href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
